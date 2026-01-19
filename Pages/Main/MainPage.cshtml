@@ -1,0 +1,157 @@
+﻿@page
+@model FreshChoice.Pages.Main.MainPageModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+<link rel="icon" href="~/images/faviconim.ico" type="image/x-icon" />
+
+<script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
+
+<div class="main">
+    <div class="navbar">
+        <div class="icon">
+            <img src="~/images/freshchoicelogo.png" alt="Fresh Choice Logo" class="logo">
+        </div>
+    </div>
+
+    <div class="content">
+        <h1>Fresh Choice<br><span>Supermarket</span></h1>
+        <p class="par">
+            Welcome to our online supermarket, where freshness comes first.
+        </p>
+    </div>
+
+    <div class="form">
+        <h2 id="formTitle">Join us!</h2>
+
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <input type="password" id="confirmPassword" placeholder="Confirm password" style="display:none;">
+
+        <button class="btn" id="submitBtn" type="button">Sign in</button>
+
+        <p class="link" id="toggleText">
+            Don't have an account?<br>
+            <a href="#" id="toggleLink">Sign up here</a>
+        </p>
+
+        <p class="liw">Log in with</p>
+
+        <div class="icons">
+            <a href="#" id="oauth-facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+            <a href="#" id="oauth-discord"><ion-icon name="logo-discord"></ion-icon></a>
+            <a href="#" id="oauth-github"><ion-icon name="logo-github"></ion-icon></a>
+            <a href="#" id="oauth-apple"><ion-icon name="logo-apple"></ion-icon></a>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/@@supabase/supabase-js@2.90.1/dist/umd/supabase.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const supabaseUrl = "@Model.SupabaseUrl";
+        const supabaseKey = "@Model.SupabaseAnonKey";
+
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (session) {
+                console.log("User logged in:", session.user.email);
+            }
+        });
+
+        document.getElementById("oauth-facebook").addEventListener("click", (e) => {
+            e.preventDefault();
+            supabase.auth.signInWithOAuth({ provider: "facebook" });
+        });
+
+        document.getElementById("oauth-github").addEventListener("click", (e) => {
+            e.preventDefault();
+            supabase.auth.signInWithOAuth({ provider: "github" });
+        });
+
+        document.getElementById("oauth-discord").addEventListener("click", (e) => {
+            e.preventDefault();
+            supabase.auth.signInWithOAuth({ provider: "discord" });
+        });
+
+        document.getElementById("oauth-apple").addEventListener("click", (e) => {
+            e.preventDefault();
+            supabase.auth.signInWithOAuth({ provider: "apple" });
+        });
+
+        let isLogin = true;
+
+        document.getElementById("submitBtn").addEventListener("click", handleAuth);
+        document.getElementById("toggleLink").addEventListener("click", (e) => {
+            e.preventDefault();
+            toggleForm();
+        });
+
+        function toggleForm() {
+            const title = document.getElementById("formTitle");
+            const button = document.getElementById("submitBtn");
+            const toggleText = document.getElementById("toggleText");
+            const confirmPassword = document.getElementById("confirmPassword");
+
+            if (isLogin) {
+                title.textContent = "Create Account";
+                button.textContent = "Sign up";
+                confirmPassword.style.display = "block";
+                toggleText.innerHTML = `Already have an account?<br><a href="#" id="toggleLink">Sign in here</a>`;
+            } else {
+                title.textContent = "Join us!";
+                button.textContent = "Sign in";
+                confirmPassword.style.display = "none";
+                toggleText.innerHTML = `Don't have an account?<br><a href="#" id="toggleLink">Sign up here</a>`;
+            }
+
+            isLogin = !isLogin;
+
+            document.getElementById("toggleLink").addEventListener("click", (e) => {
+                e.preventDefault();
+                toggleForm();
+            });
+        }
+
+        async function handleAuth() {
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (!email || !password) {
+                alert("E-mail and password cannot be blank");
+                return;
+            }
+
+            if (!isLogin) {
+                if (password !== confirmPassword) {
+                    alert("Passwords do not match");
+                    return;
+                }
+
+                const { error } = await supabase.auth.signUp({ email, password });
+
+                if (error) {
+                    alert(error.message);
+                } else {
+                    alert("Registration successful. Check your email.");
+                }
+            } else {
+                const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+                if (error) {
+                    alert(error.message);
+                } else {
+                    window.location.href = "/Main/MapPage";
+                }
+            }
+        }
+    });
+</script>

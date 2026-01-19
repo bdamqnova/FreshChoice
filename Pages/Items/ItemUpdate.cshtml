@@ -1,0 +1,60 @@
+﻿@page
+@model FreshChoice.Pages.Items.ItemUpdateModel
+
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/UpdateItem.css" asp-append-version="true" />
+
+<div class="update-product-container">
+
+    <h2>Update product</h2>
+
+    <form method="post">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div>
+            <label asp-for="Input.Name">Name</label>
+            <input asp-for="Input.Name" required />
+        </div>
+
+        <div>
+            <label asp-for="Input.Price">Price (€)</label>
+            <input asp-for="Input.Price" type="number" step="0.01" required />
+        </div>
+
+        <div>
+            <label asp-for="Input.ImageURL">Image URL</label>
+            <input asp-for="Input.ImageURL" />
+        </div>
+
+        <div>
+            <label asp-for="Input.Allergens">Allergens (comma separated)</label>
+            <input asp-for="Input.Allergens" />
+        </div>
+
+        <div>
+            <label asp-for="Input.Category">Category</label>
+            <input asp-for="Input.Category" />
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="save-btn">Save</button>
+            <button type="button"
+                    class="cancel-btn"
+                    onclick="location.href='@Url.Page("/Items/Index")'">
+                Cancel
+            </button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Input.ImageURL))
+    {
+        <div class="preview">
+            <p>Preview</p>
+            <img src="@Model.Input.ImageURL" alt="Preview" />
+        </div>
+    }
+
+</div>

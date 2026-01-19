@@ -1,0 +1,80 @@
+﻿@page
+@model FreshChoice.Pages.Cart.CartViewModel
+
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+
+<div class="cart-bg">
+    <div class="cart-shell">
+
+        <section class="cart-panel">
+            <div class="cart-title">Cart</div>
+
+            @if (Model.Items.Count == 0)
+            {
+                <div class="empty-cart">Your cart is empty.</div>
+            }
+            else
+            {
+                <div class="cart-list">
+                    @foreach (var item in Model.Items)
+                    {
+                        var lineTotal = item.Price * item.Quantity;
+
+                        <div class="cart-row">
+                            <div class="item-box">
+                                <div class="item-row">
+                                    <div class="item-name">
+                                        @item.Name
+                                        <span class="unit-inline">
+                                             -  @item.Price.ToString("0.00") €
+                                        </span>
+                                    </div>
+
+                                    <div class="item-amount">
+                                        @((item.Price * item.Quantity).ToString("0.00")) €
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="qty-box">
+                                <div class="qty-label">Qty.</div>
+                                <div class="qty-value">@item.Quantity</div>
+
+                                <form method="post" asp-page-handler="Inc">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <button class="qty-btn" type="submit" title="Increase">
+                                        <img src="~/images/plus.png" alt="Increase" class="qty-icon" />
+                                    </button>
+                                </form>
+
+                                <form method="post" asp-page-handler="Dec">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <button class="qty-btn" type="submit" title="Decrease">
+                                        <img src="~/images/minus.png" alt="Decrease" class="qty-icon" />
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="cart-summary">
+                    <div class="sum-row">
+                        <span>Total</span>
+                        <span class="sum-amount">@Model.Total.ToString("0.00") €</span>
+                    </div>
+                </div>
+
+                <div class="checkout-wrap">
+                    <a class="checkout-btn" asp-page="/Cart/Checkout">
+                        Proceed to checkout
+                    </a>
+                </div>
+            }
+        </section>
+    </div>
+</div>

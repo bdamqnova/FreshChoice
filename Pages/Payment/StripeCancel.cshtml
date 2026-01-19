@@ -1,0 +1,21 @@
+﻿@page
+@model FreshChoice.Pages.Payment.StripeCancelModel
+@{
+    ViewData["Title"] = "Payment Cancelled";
+}
+
+<link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+
+<div class="checkout-bg">
+    <div class="checkout-shell">
+        <section class="checkout-card">
+            <h1 class="checkout-title">Payment cancelled</h1>
+
+            <div class="cancel-row">
+                <div class="cancel-text">You cancelled the payment.</div>
+
+                <a class="btn back-btn" asp-page="/Cart/CartView">Back to cart</a>
+            </div>
+        </section>
+    </div>
+</div>

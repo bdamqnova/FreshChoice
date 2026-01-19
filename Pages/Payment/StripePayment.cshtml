@@ -1,0 +1,49 @@
+﻿@page
+@model FreshChoice.Pages.Payment.StripePaymentModel
+@{
+}
+
+<link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+
+<div class="checkout-bg">
+    <div class="checkout-shell">
+        <section class="checkout-card">
+            <h1 class="checkout-title">Payment</h1>
+
+            @if (Model.Items.Count == 0)
+            {
+                <div class="empty">
+                    Your cart is empty.
+                    <a class="back" asp-page="/Items/Index">Go shopping</a>
+                </div>
+            }
+            else
+            {
+                <div class="summary">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="row">
+                            <div class="name">
+                                @item.Name <span class="qty">× @item.Quantity</span>
+                            </div>
+                            <div class="amount">@item.LineTotal.ToString("0.00") €</div>
+                        </div>
+                    }
+
+                    <div class="divider"></div>
+
+                    <div class="row total">
+                        <div>Total</div>
+                        <div class="amount">@Model.Total.ToString("0.00") €</div>
+                    </div>
+                </div>
+
+                <form method="post" asp-page-handler="Pay">
+                    <button class="btn" type="submit">Pay with Stripe</button>
+                </form>
+
+                <a class="back" asp-page="/Cart/CartView">Back to cart</a>
+            }
+        </section>
+    </div>
+</div>

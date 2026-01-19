@@ -1,0 +1,74 @@
+﻿@page
+@model FreshChoice.Pages.Checkout.CheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+
+<div class="checkout-bg">
+    <div class="checkout-shell">
+        <section class="checkout-card">
+            <h1 class="checkout-title">Checkout</h1>
+
+            @if (Model.Items.Count == 0)
+            {
+                <div class="empty">
+                    Your cart is empty.
+                    <a class="back" asp-page="/Items/Index">Go shopping</a>
+                </div>
+            }
+            else
+            {
+                <div class="grid">
+                    <div class="left">
+                        <h2 class="section-title">Delivery details</h2>
+
+                        <form method="post" class="form">
+                            <label class="lbl">Full name</label>
+                            <input class="inp" asp-for="FullName" />
+
+                            <label class="lbl">Phone</label>
+                            <input class="inp" asp-for="Phone" />
+
+                            <label class="lbl">Address</label>
+                            <input class="inp" asp-for="Address" />
+
+                            <label class="lbl">Notes (optional)</label>
+                            <textarea class="inp area" asp-for="Notes"></textarea>
+
+                            <button class="btn" type="submit">Place order</button>
+                        </form>
+
+                        <a class="back" asp-page="/Cart/CartView">Back to cart</a>
+                    </div>
+
+                    <div class="right">
+                        <h2 class="section-title">Order summary</h2>
+
+                        <div class="summary">
+                            @foreach (var item in Model.Items)
+                            {
+                                <div class="row">
+                                    <div class="name">
+                                        @item.Name
+                                        <span class="unit">(@item.UnitPrice.ToString("0.00") €)</span>
+                                        <span class="qty">× @item.Quantity</span>
+                                    </div>
+                                    <div class="amount">@item.LineTotal.ToString("0.00") €</div>
+                                </div>
+                            }
+
+                            <div class="divider"></div>
+
+                            <div class="row total">
+                                <div>Total</div>
+                                <div class="amount">@Model.Total.ToString("0.00") €</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </section>
+    </div>
+</div>

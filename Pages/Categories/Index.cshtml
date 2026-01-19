@@ -1,0 +1,20 @@
+﻿@page
+@model FreshChoice.Pages.Categories.IndexModel
+
+<link rel="stylesheet" href="~/css/categories.css" />
+
+<h1 class="page-title">Categories</h1>
+
+<div class="category-grid">
+    @foreach (var c in Model.Categories)
+    {
+        var file = FreshChoice.Pages.Categories.IndexModel.Slugify(c.Name);
+        var imgPath = $"/images/categories/{file}.jpg";
+        var link = Url.Page("/Items/Index", new { category = c.Id });
+
+        <a class="cat-card" href="@link">
+            <img class="cat-img" src="@imgPath" alt="@c.Name" />
+            <div class="cat-title">@c.Name</div>
+        </a>
+    }
+</div>

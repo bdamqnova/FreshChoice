@@ -1,0 +1,24 @@
+﻿@page
+@model FreshChoice.Pages.Payment.StripeSuccessModel
+@{
+    ViewData["Title"] = "Payment Success";
+}
+
+<link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+
+<div class="checkout-bg">
+    <div class="checkout-shell">
+        <section class="checkout-card">
+            <h1 class="checkout-title">Payment successful</h1>
+
+            <div class="success">
+                <div class="success-left">
+                    <div>Your payment is complete.</div>
+                    <div class="big"><b>Total:</b> @Model.Total.ToString("0.00") €</div>
+                </div>
+
+                <a class="btn back-btn" asp-page="/Items/Index">Back to shop</a>
+            </div>
+        </section>
+    </div>
+</div>

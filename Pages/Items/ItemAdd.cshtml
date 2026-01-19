@@ -1,0 +1,50 @@
+﻿@page
+@model FreshChoice.Pages.Items.ItemAddModel
+
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/Addpage.css" asp-append-version="true" />
+
+<div class="add-product-container">
+
+    <h2>Add product</h2>
+
+    <form method="post">
+
+        <div>
+            <label>Name</label>
+            <input asp-for="Input.Name" required />
+        </div>
+
+        <div>
+            <label>Price (€)</label>
+            <input asp-for="Input.Price" type="number" step="0.01" required />
+        </div>
+
+        <div>
+            <label>Image URL</label>
+            <input asp-for="Input.ImageURL" />
+        </div>
+
+        <div>
+            <label>Allergens (comma separated)</label>
+            <input asp-for="Input.Allergens" />
+        </div>
+
+        <div>
+            <label>Category</label>
+            <input asp-for="Input.Category" type="number" step="1" required />
+        </div>
+
+        <button type="submit">Add product</button>
+
+        <button type="button"
+                class="cancel-btn"
+                onclick="location.href='@Url.Page("/Items/Index")'">
+            Cancel
+        </button>
+    </form>
+
+</div>

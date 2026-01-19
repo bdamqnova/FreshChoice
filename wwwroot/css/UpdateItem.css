@@ -1,0 +1,104 @@
+﻿body {
+    min-height: 100vh;
+    background: linear-gradient( to bottom, #3e2b12 0%, #5c3e1a 20%, #a87c44 50%, #e3a76b 75%, #facc82 90%, #ffe2b9 100% );
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.update-product-container {
+    max-width: 520px;
+    margin: 120px auto;
+    background: #ffedd5;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 8px 8px 20px rgba(0,0,0,0.25);
+}
+
+    
+    .update-product-container h2 {
+        text-align: center;
+        font-size: 34px;
+        margin-bottom: 25px;
+    }
+
+    
+    .update-product-container form div {
+        margin-bottom: 18px;
+    }
+
+    .update-product-container label {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .update-product-container input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(0,0,0,0.25);
+        font-size: 15px;
+        margin-top: 6px;
+    }
+
+        .update-product-container input:focus {
+            outline: none;
+            border-color: #e3a76b;
+            box-shadow: 0 0 5px rgba(227,167,107,0.6);
+        }
+
+/* Buttons */
+.actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.save-btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 18px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+    .save-btn:hover {
+        background: #218838;
+        transform: translateY(-2px);
+    }
+
+.cancel-btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 18px;
+    background: #6c757d; 
+    color: #ffffff; 
+    border: none; 
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+    .cancel-btn:hover {
+        background: #5a6268; 
+        transform: translateY(-2px);
+    }
+
+.preview {
+    margin-top: 30px;
+    text-align: center;
+}
+
+    .preview p {
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .preview img {
+        max-width: 100%;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,0.2);
+    }

@@ -1,0 +1,97 @@
+﻿@page
+@model FreshChoice.Pages.Items.IndexModel
+
+@{
+    ViewData["Title"] = Model.SectionTitle;
+}
+
+<link rel="stylesheet" href="~/css/items.css" asp-append-version="true" />
+
+<div class="items-page">
+    <div class="items-container">
+
+        <button onclick="location.href='@Url.Page("/Items/ItemAdd")'" class="add-item-btn">
+            Add product
+        </button>
+
+        <main class="grid">
+            @foreach (var p in Model.Products)
+            {
+                <article class="card">
+                    <div class="img-wrap">
+                        <img src="@p.ImageURL" alt="@p.Name" />
+                    </div>
+
+                    <div class="card-body">
+                        <div class="about">
+                            <div class="name">@p.Name</div>
+                            <div class="price">@p.Price.ToString("0.00") €</div>
+                        </div>
+
+                        @{
+                            var allergens = (p.Allergens ?? "")
+                            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                        }
+
+                        @if (allergens.Length > 0)
+                        {
+                            <div class="allergens">
+                                @foreach (var a in allergens)
+                                {
+                                    <img src="~/images/allergens/@(a.ToLower()).png"
+                                         class="allergen-icon"
+                                         title="@a"
+                                         alt="@a" />
+                                }
+                            </div>
+                        }
+
+                        <form method="post" asp-page-handler="AddToCart" class="add-form">
+                            <input type="hidden" name="productId" value="@p.Id" />
+                            <input type="hidden" name="q" value="@Model.Query" />
+                            <input type="hidden" name="category" value="@Model.Category" />
+
+                            <div class="add-row">
+                                <button type="submit" class="add-to-cart-btn btn-primary">
+                                    Add to cart
+                                </button>
+
+                                <div class="qty-picker">
+                                    <button type="button" class="qty-btn minus" onclick="decQty(this)">−</button>
+                                    <input type="number" name="quantity" value="1" min="1" class="qty-input" />
+                                    <button type="button" class="qty-btn plus" onclick="incQty(this)">+</button>
+                                </div>
+
+                                <button type="submit" asp-page-handler="AddToList" class="add-to-list-btn" title="Add to shopping list">
+                                    List
+                                </button>
+                            </div>
+                        </form>
+
+                        <button onclick="location.href='@Url.Page("/Items/ItemUpdate", new { id = p.Id })'" class="edit-item-btn">
+                            Edit
+                        </button>
+
+                        <button onclick="location.href='@Url.Page("/Items/ItemDelete", new { id = p.Id })'"
+                                class="delete-item-btn">
+                            Delete
+                        </button>
+                    </div>
+                </article>
+            }
+        </main>
+    </div>
+</div>
+
+<script>
+    function incQty(btn) {
+        const input = btn.parentElement.querySelector(".qty-input");
+        input.value = parseInt(input.value || "1", 10) + 1;
+    }
+
+    function decQty(btn) {
+        const input = btn.parentElement.querySelector(".qty-input");
+        const val = parseInt(input.value || "1", 10);
+        if (val > 1) input.value = val - 1;
+    }
+</script>

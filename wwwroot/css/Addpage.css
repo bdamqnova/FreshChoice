@@ -1,0 +1,86 @@
+﻿body {
+    min-height: 100vh;
+    background: linear-gradient( to bottom, #3e2b12 0%, #5c3e1a 20%, #a87c44 50%, #e3a76b 75%, #facc82 90%, #ffe2b9 100% );
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+
+.add-product-container {
+    max-width: 500px;
+    margin: 120px auto;
+    background: #ffedd5;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 8px 8px 20px rgba(0,0,0,0.25);
+}
+
+    
+    .add-product-container h2 {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 25px;
+        letter-spacing: 2px;
+    }
+
+    
+    .add-product-container form div {
+        margin-bottom: 18px;
+    }
+
+   
+    .add-product-container label {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    
+    .add-product-container input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(0,0,0,0.2);
+        font-size: 16px;
+        margin-top: 5px;
+    }
+
+       
+        .add-product-container input:focus {
+            outline: none;
+            border-color: #e3a76b;
+            box-shadow: 0 0 5px rgba(227,167,107,0.7);
+        }
+
+    .add-product-container button {
+        width: 100%;
+        padding: 12px;
+        font-size: 20px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        margin-top: 10px;
+    }
+
+        .add-product-container button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+    .add-product-container .cancel-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 20px;
+        background: #6c757d; 
+        color: white; 
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        margin-top: 10px;
+    }
+
+        .add-product-container .cancel-btn:hover {
+            background: #5a6268; 
+            transform: translateY(-2px);
+        }

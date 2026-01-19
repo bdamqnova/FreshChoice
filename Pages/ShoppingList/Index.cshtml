@@ -1,0 +1,73 @@
+﻿    @page
+    @model FreshChoice.Pages.ShoppingList.IndexModel
+    @{
+        ViewData["Title"] = "Shopping List";
+    }
+
+    <link rel="stylesheet" href="~/css/shoppinglist.css" asp-append-version="true" />
+
+    <div class="list-bg">
+        <div class="list-shell">
+
+            <section class="list-panel">
+                <div class="list-title">Shopping List</div>
+
+                @if (Model.Items.Count == 0)
+                {
+                    <div class="empty">Your shopping list is empty.</div>
+                }
+                else
+                {
+                    <div class="list">
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="row @(item.IsDone ? "done" : "")">
+                                <form method="post" asp-page-handler="Toggle" class="toggle-form">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <button type="submit" class="check-btn" title="Mark as bought">
+                                        @(item.IsDone ? "✓" : "")
+                                    </button>
+                                </form>
+
+                                <div class="name">
+                                    @item.Name
+                                    <span class="price">(@item.Price.ToString("0.00") €)</span>
+                                </div>
+
+                                <form method="post" asp-page-handler="Remove" class="remove-form">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <button type="submit" class="remove-btn" title="Remove">✕</button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="summary">
+                        <div class="sum-row">
+                            <span>Estimated total</span>
+                            <span>@Model.Total.ToString("0.00") €</span>
+                        </div>
+                        <div class="sum-row small">
+                            <span>Done</span>
+                            <span>@Model.DoneCount / @Model.Items.Count</span>
+                        </div>
+
+                        <div class="actions">
+                            <form method="post" asp-page-handler="ClearDone">
+                                <button type="submit" class="action-btn">Clear checked</button>
+                            </form>
+
+                            <form method="post" asp-page-handler="ClearAll">
+                                <button type="submit" class="action-btn danger">Clear all</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+
+                <div class="back-wrap">
+                    <a class="back-btn" asp-page="/Items/Index">Back to products</a>
+                </div>
+            </section>
+
+        </div>
+    </div>

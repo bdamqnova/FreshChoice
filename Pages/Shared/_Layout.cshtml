@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FreshChoice</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FreshChoice.styles.css" asp-append-version="true" />
+    <link rel="icon" href="~/images/faviconim.ico" type="image/x-icon" />
+
+    <!-- Bisera fonts + icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Merriweather:ital,wght@0,300;0,700;1,400&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== BISERA NAVBAR ===== -->
+    <header>
+        <div class="navibar">
+            <div class="nav" onclick="toggleMenu()" aria-label="Open menu" role="button" tabindex="0">
+                <div class="one"></div>
+                <div class="two"></div>
+                <div class="three"></div>
+            </div>
+
+            <form class="search" method="get" asp-page="/Items/Index">
+                <input class="srch" type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Search..." />
+                <button class="btn" type="submit">Search</button>
+            </form>
+        </div>
+
+        <ul id="menu">
+            <li><a asp-page="/Main/MapPage">Home</a></li>
+            <li><a asp-page="/Categories/Index">Categories</a></li>
+            <li><a asp-page="/Items/Index">Products</a></li>
+            <li><a asp-page="/Index">Log In/Reg</a></li>
+            <li><a asp-page="/Cart/CartView">Cart</a></li>
+            <li><a asp-page="/ShoppingList/Index">Shopping list</a></li>
+        </ul>
+    </header>
+    <!-- ===== END BISERA NAVBAR ===== -->
+
+    <div class="container-fluid p-0">
+        <main role="main" class="p-0 m-0">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            if (!menu) return;
+            menu.classList.toggle('open');
+        }
+
+
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('menu');
+            const burger = document.querySelector('.nav');
+            if (!menu || !burger) return;
+
+            const clickedInsideMenu = menu.contains(e.target);
+            const clickedBurger = burger.contains(e.target);
+
+            if (!clickedInsideMenu && !clickedBurger) {
+                menu.classList.remove('open');
+            }
+        });
+
+
+        document.addEventListener('keydown', function (e) {
+            const burger = document.querySelector('.nav');
+            if (!burger) return;
+            if (e.key === 'Enter' && document.activeElement === burger) {
+                toggleMenu();
+            }
+        });
+    </script>
+
+
+</body>
+</html>

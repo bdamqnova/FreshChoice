@@ -1,0 +1,127 @@
+﻿@page
+@model FreshChoice.Pages.Map.IndexModel
+
+@{
+    ViewData["Title"] = "Store Map";
+}
+
+    <link rel="stylesheet" href="~/css/mappage.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Merriweather:ital,wght@0,300;0,700;1,400&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<section class="hero">
+    <img src="~/images/freshchoicelogo.png" class="logo" alt="Fresh Choice" />
+
+    <div class="text">
+        Where freshness comes first, because you deserve the best!
+    </div>
+
+    <div class="actions">
+        <button type="button" onclick="scrollToSection('map')">Store map</button>
+        <button type="button" onclick="scrollToSection('about')">About us</button>
+    </div>
+</section>
+
+<section id="about" class="section about-section">
+    <h2 class="about-title">About Fresh Choice</h2>
+
+    <p class="about-tagline">Fresh food. Honest choices. Every day.</p>
+
+    <div class="about-cards">
+        <div class="about-card">
+            <i class="fa-solid fa-leaf about-icon"></i>
+            <h3>Fresh Products</h3>
+            <p>Hand-picked produce delivered daily to guarantee freshness.</p>
+        </div>
+
+        <div class="about-card">
+            <i class="fa-solid fa-tractor about-icon"></i>
+            <h3>Local Farmers</h3>
+            <p>We support local farms and sustainable agriculture.</p>
+        </div>
+
+        <div class="about-card">
+            <i class="fa-solid fa-recycle about-icon"></i>
+            <h3>Sustainability</h3>
+            <p>Eco-friendly practices for a healthier planet.</p>
+        </div>
+    </div>
+
+    <p class="about-description">
+        At Fresh Choice, we believe food should be nutritious, ethical, and accessible.
+        Our mission is to connect people with quality ingredients while supporting
+        local communities and protecting the environment.
+    </p>
+</section>
+
+<section id="map" class="map-section">
+    <h2 class="map-title">Our store layout</h2>
+    <p class="map-description">See where all the products are located!</p>
+
+    <div class="map-container">
+        <img src="~/images/map1.jpeg" alt="Store Map" class="store-map" />
+
+        <a asp-page="/Items/Index" asp-route-category="1"
+           class="map-button" style="top:15%;left:13%;">
+            <img src="~/images/fruits.png" alt="Fruits section" />
+            <span>Fruits</span>
+        </a>
+
+        <a asp-page="/Items/Index" asp-route-category="2"
+           class="map-button" style="top:10%; left:30%;">
+            <img src="~/images/veggies.png" alt="Vegetables section" />
+            <span>Vegetables</span>
+        </a>
+
+        <a asp-page="/Items/Index" asp-route-category="4"
+           class="map-button" style="top:15%; right:7%;">
+            <img src="~/images/seafood.png" alt="Seafood section" />
+            <span>Seafood</span>
+        </a>
+            
+        <a asp-page="/Items/Index" asp-route-category="3"
+           class="map-button" style="top:10%; right:33%;">
+            <img src="~/images/meat.png" alt="Meat section" />
+            <span>Meat</span>
+        </a>
+
+        <a asp-page="/Items/Index" asp-route-category="5"
+           class="map-button" style="top:39%; left:10%;">
+            <img src="~/images/bread.png" alt="Bakery section" />
+            <span>Bakery</span>
+        </a>
+
+        <a asp-page="/Items/Index" asp-route-category="6"
+           class="map-button" style="top:39%; right:17%;">
+            <img src="~/images/dairy.png" alt="Dairy section" />
+            <span>Dairy</span>
+        </a>
+    </div>
+</section>
+
+<footer>© 2026 Fresh Choice</footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("open");
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSearch() {
+            const query = document.querySelector(".srch").value.toLowerCase().trim();
+
+            if (query === "map" || query === "store map" || query === "layout") {
+                scrollToSection("map");
+            }
+            else if (query === "about" || query === "about us" || query === "fresh choice") {
+                scrollToSection("about");
+            }
+            else {
+                alert("Section not found. Try: About or Map");
+            }
+        }
+    </script>
+
